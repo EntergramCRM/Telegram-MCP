@@ -1,14 +1,14 @@
-# Entergram — Telegram MCP Server for Multiple Accounts
+# Entergram: Telegram MCP Server for Multiple Accounts
 
 [![npm version](https://img.shields.io/npm/v/@entergram/mcp.svg)](https://www.npmjs.com/package/@entergram/mcp)
 [![npm downloads](https://img.shields.io/npm/dm/@entergram/mcp.svg)](https://www.npmjs.com/package/@entergram/mcp)
 [![Model Context Protocol](https://img.shields.io/badge/MCP-compatible-2C7BE5.svg)](https://modelcontextprotocol.io)
 
-**Connect one Telegram account — or ten — to Claude, ChatGPT, Claude Code, Cursor, Codex, n8n and Make.com through the Model Context Protocol (MCP).**
+**Connect one Telegram account, or ten, to Claude, ChatGPT, Claude Code, Cursor, Codex, n8n and Make.com through the Model Context Protocol (MCP).**
 
-Entergram is a hosted **Telegram MCP server** that plugs your real Telegram accounts into any MCP-compatible AI. Unlike single-bot Telegram integrations, Entergram is built for **multiple Telegram accounts in one workspace** — connect every account your team uses and let your AI read chats, search contacts, send messages, and manage CRM fields and tickets **across all of them at once, or scoped to a single account.**
+Entergram is a hosted **Telegram MCP server** that plugs your real Telegram accounts into any MCP-compatible AI. Unlike single-bot Telegram integrations, Entergram is built for **multiple Telegram accounts in one workspace**. Connect every account your team uses and let your AI read chats, search contacts, send messages, and manage CRM fields and tickets **across all of them at once, or scoped to a single account.**
 
-This repository is the official **`@entergram/mcp` helper CLI** — a local `stdio` bridge for MCP hosts that can launch a command but cannot connect to a remote MCP server over OAuth on their own. Most modern hosts should connect to the remote server directly (see [Quick Start](#quick-start)). The hosted gateway and server implementation are maintained separately.
+This repository is the official **`@entergram/mcp` helper CLI**: a local `stdio` bridge for MCP hosts that can launch a command but cannot connect to a remote MCP server over OAuth on their own. Most modern hosts should connect to the remote server directly (see [Quick Start](#quick-start)). The hosted gateway and server implementation are maintained separately.
 
 > 🌐 **Product:** https://www.entergram.com/telegram-mcp &nbsp;·&nbsp; **Gateway:** `https://mcp.entergram.com/mcp`
 
@@ -16,10 +16,10 @@ This repository is the official **`@entergram/mcp` helper CLI** — a local `std
 
 ## Why a Telegram MCP for multiple accounts?
 
-Most "Telegram MCP" projects wrap a **single bot token** and a single chat. Entergram is different — it's a **multi-account Telegram MCP** built on real Telegram accounts inside a shared workspace:
+Most "Telegram MCP" projects wrap a **single bot token** and a single chat. Entergram is different. It's a **multi-account Telegram MCP** built on real Telegram accounts inside a shared workspace:
 
 - **Many accounts, one workspace.** Add 2, 5, or 10+ real Telegram accounts to the same Entergram workspace and expose them all through a single MCP connection.
-- **Query every account at once.** Ask your AI to search the whole workspace — all accounts in one answer.
+- **Query every account at once.** Ask your AI to search the whole workspace, with all accounts in one answer.
 - **Or scope to a single account.** Target just one account when you need to read or reply from a specific number.
 - **Real accounts, no bots.** Entergram connects genuine personal Telegram accounts, so your AI sees the same DMs, groups, and channels you do.
 - **CRM-aware.** Beyond messages, the AI can work with Entergram tickets, pipeline stages, tags, and custom fields tied to each chat.
@@ -30,7 +30,40 @@ Most "Telegram MCP" projects wrap a **single bot token** and a single chat. Ente
 - *"On my sales account only, send a follow-up to the leads I messaged yesterday."*
 - *"Summarise today's conversations from all 10 accounts and tag the hot leads in the CRM."*
 
-Entergram is the [Telegram CRM and support platform](https://www.entergram.com) — the MCP server exposes that same multi-account workspace to your AI tools.
+Entergram is the [Telegram CRM and support platform](https://www.entergram.com), and the MCP server exposes that same multi-account workspace to your AI tools.
+
+---
+
+## What your AI can do (and the details that matter)
+
+Entergram exposes 80+ MCP tools. What sets it apart is how carefully each one behaves on a real Telegram account, so your AI works like a careful human operator instead of a spam bot.
+
+### Messaging that looks human
+- **Typing indicator before every send.** `send_message`, `broadcast_message`, `send_message_by_phone` and `send_media_message` show "typing..." first. `auto` scales the delay to the text length (2 to 8 seconds), `fixed` sets the exact milliseconds, and `off` sends instantly.
+- **Broadcast to up to 50 people in one call.** Sends run one after another with a per-recipient success or failure report. If Telegram rate-limits the run, the rest come back as `notAttempted` with `retryAfterSeconds`, so the AI resumes exactly where it stopped.
+- **No duplicate messages.** Every send takes an idempotency key, so a timeout or retry never sends the same message twice.
+- **Reach people who are not in your chats yet.** Message a public `@username` directly, or resolve a phone number and send a first message **without importing it into your contacts**. The number travels only in the request body, never in a URL or response.
+- **Rich messages.** Markdown or HTML formatting, replies to a specific message, photos, videos, documents, voice notes, stickers and GIFs (up to 10 files per message), plus edits, deletes, forwards and reactions.
+
+### Stories across multiple accounts
+- **Post stories from any of your connected accounts**, photo or video, with caption formatting, audience (`everyone`, `contacts`, `close_friends`, or a hand-picked list of up to 200 users), duration (6, 12, 24 or 48 hours), pin-to-profile and no-forwards.
+- **Schedule stories up to a year ahead** in the time zone you mean. Entergram publishes them server-side even when your AI client is closed. List, reschedule or cancel any scheduled story.
+- **Safe by design.** Each story needs explicit user confirmation, and retries reuse the same upload and key so a story is never published twice.
+
+### Groups, channels and discovery
+- **Live Telegram search** for people, groups and channels outside your workspace, with member counts and whether any of your accounts already knows them.
+- **Create groups and channels**, invite members, send invite links, remove members, and change title, description, privacy, permissions and auto-delete timers.
+- **See who runs a chat** (Telegram owners and admins) and what each of your accounts is allowed to manage there.
+
+### CRM, tickets and team workflow
+- **Shared workspace view** of every chat across every account, with assignment to teammates, internal comments, drafts and custom fields.
+- **Tickets** with status, priority, assignee, linked chats and custom ticket fields.
+- **Contacts, groups, members and an event log**, so the AI can answer "who said what, where, and when" across all accounts.
+
+### Built to protect your accounts
+- Message tools act only through the account you pick, and server-side checks block destinations that account cannot reach.
+- Search and send endpoints are rate limited to keep connected accounts healthy, and every rate-limit response tells the AI how long to wait.
+- OAuth scopes let you give each AI client read-only or full write access.
 
 ---
 
@@ -49,6 +82,7 @@ Entergram is the [Telegram CRM and support platform](https://www.entergram.com) 
 
 ## Contents
 
+- [What your AI can do](#what-your-ai-can-do-and-the-details-that-matter)
 - [Quick Start](#quick-start)
 - [Install](#install)
 - [Gateway URL](#gateway-url)
@@ -64,7 +98,7 @@ Entergram is the [Telegram CRM and support platform](https://www.entergram.com) 
 
 ### Recommended: remote HTTP MCP
 
-For modern MCP hosts such as Claude Code and Codex, connect to the remote Streamable HTTP server directly — the npm package is **not** required for this path.
+For modern MCP hosts such as Claude Code and Codex, connect to the remote Streamable HTTP server directly. The npm package is **not** required for this path.
 
 **Claude Code:**
 
@@ -79,7 +113,7 @@ claude mcp add --transport http entergram https://mcp.entergram.com/mcp
 url = "https://mcp.entergram.com/mcp"
 ```
 
-Then run the host's MCP login flow — for example `/mcp` in Claude Code or `codex mcp login entergram` in Codex.
+Then run the host's MCP login flow, for example `/mcp` in Claude Code or `codex mcp login entergram` in Codex.
 
 You can print the same config from the helper:
 
@@ -220,10 +254,10 @@ ENTERGRAM_MCP_SCOPE = "workspace.read members.read accounts.read contacts.read c
 
 The local stdio bridge supports four auth modes:
 
-- `auto` — use saved client information, a provided CIMD URL, or DCR.
-- `preconfigured` — use `--client-id` or the built-in public client id.
-- `dcr` — force dynamic client registration for the local bridge.
-- `cimd` — require `--client-metadata-url`.
+- `auto`: use saved client information, a provided CIMD URL, or DCR.
+- `preconfigured`: use `--client-id` or the built-in public client id.
+- `dcr`: force dynamic client registration for the local bridge.
+- `cimd`: require `--client-metadata-url`.
 
 Use a **personal preconfigured client** for seat-scoped access.
 
@@ -270,10 +304,10 @@ entergram-mcp login
 
 ## Learn more
 
-- **Telegram MCP server** → https://www.entergram.com/telegram-mcp
-- **Telegram CRM & pipeline** → https://www.entergram.com/telegram-crm
-- **Telegram support software** → https://www.entergram.com/telegram-support-software
-- **Setup guide** → https://www.entergram.com/help-center/security-developers/claude-mcp-connector
+- **Telegram MCP server**: https://www.entergram.com/telegram-mcp
+- **Telegram CRM & pipeline**: https://www.entergram.com/telegram-crm
+- **Telegram support software**: https://www.entergram.com/telegram-support-software
+- **Setup guide**: https://www.entergram.com/help-center/security-developers/claude-mcp-connector
 
 ---
 
