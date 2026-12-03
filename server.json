@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "com.entergram/telegram-mcp",
+  "title": "Entergram: Telegram MCP for multiple accounts",
+  "description": "Telegram CRM MCP: search chats, message existing chats, manage tickets and CRM across accounts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.entergram.com/telegram-mcp",
+  "repository": {
+    "url": "https://github.com/EntergramCRM/Telegram-MCP",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.entergram.com/mcp"
+    }
+  ]
+}
