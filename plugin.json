@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "entergram",
+  "version": "1.0.0",
+  "description": "Telegram MCP for multiple accounts. Connect Claude, ChatGPT or Cursor to every Telegram account on your Entergram seat: search and read chats, send messages to existing chats, manage tickets, assignments and CRM fields, and analyze response times. Team workspaces, shared inbox, tickets with SLAs and analytics on top of Telegram.",
+  "author": {
+    "name": "Entergram",
+    "email": "info@entergram.com",
+    "url": "https://www.entergram.com"
+  },
+  "homepage": "https://www.entergram.com/telegram-mcp",
+  "repository": "https://github.com/EntergramCRM/Telegram-MCP",
+  "keywords": ["telegram", "telegram-mcp", "mcp", "crm", "telegram-crm", "shared-inbox", "multiple-accounts", "tickets", "customer-support", "sales"]
+}
