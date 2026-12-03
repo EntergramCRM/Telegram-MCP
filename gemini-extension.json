@@ -1,0 +1,10 @@
+{
+  "name": "entergram",
+  "version": "1.0.0",
+  "description": "Telegram MCP for multiple accounts: search and read chats, send messages to existing chats, manage tickets, assignments and CRM fields across every Telegram account on your Entergram seat.",
+  "mcpServers": {
+    "entergram": {
+      "httpUrl": "https://mcp.entergram.com/mcp"
+    }
+  }
+}
